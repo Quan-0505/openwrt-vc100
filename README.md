@@ -6,7 +6,7 @@ VC100 核心包和 LuCI 管理界面，支持 `x86_64`、`aarch64`。核心程�
 
 ## 安装与使用
 
-从 [Releases](https://github.com/QiuSimons/openwrt-vc100/releases) 下载与 OpenWrt 版本、包架构匹配的核心包 `vc100`，以及 LuCI 包 `luci-app-vc100`；中文包 `luci-i18n-vc100-zh-cn` 可选。OpenWrt 24.10 使用 IPK，25.12 使用 APK。
+从 [Releases](https://github.com/Quan-0505/openwrt-vc100/releases) 下载与 OpenWrt 版本、包架构匹配的核心包 `vc100`，以及 LuCI 包 `luci-app-vc100`；中文包 `luci-i18n-vc100-zh-cn` 可选。OpenWrt 24.10 使用 IPK，25.12 使用 APK。
 
 安装后进入「服务 → VC100」，启用控制器并保存应用。在控制台页点击「查看管理员令牌」，用令牌登录；AP、SSID、漫游等设置在控制台中完成。
 
