@@ -55,6 +55,11 @@ return view.extend({
 			return true;
 		};
 		o.description = _('Stores the database, certificates and token. Use persistent storage; changing this path does not migrate data.');
+		o = s.taboption('advanced', form.ListValue, 'storage_mode', _('Storage mode'));
+		o.value('split', _('Split (core config persisted immediately, telemetry/logs in RAM)'));
+		o.value('disk', _('Disk (all data and telemetry written to data directory)'));
+		o.default = 'split';
+		o.description = _('Split mode protects router flash by keeping high-frequency telemetry in /tmp while writing core config, certificates and tokens to flash immediately.');
 		o = s.taboption('advanced', form.ListValue, 'log_level', _('Log level'));
 		['debug', 'info', 'warn', 'error'].forEach(function(level) { o.value(level, level); });
 		o = s.taboption('advanced', form.Flag, 'metrics', _('Enable Prometheus metrics'));

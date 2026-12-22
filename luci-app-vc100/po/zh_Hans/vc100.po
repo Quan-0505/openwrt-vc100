@@ -153,3 +153,15 @@ msgstr "显示 / 隐藏"
 
 msgid "Close"
 msgstr "关闭"
+
+msgid "Storage mode"
+msgstr "存储模式"
+
+msgid "Split (core config persisted immediately, telemetry/logs in RAM)"
+msgstr "分层存储（核心配置实时落盘，日志与采样写内存）"
+
+msgid "Disk (all data and telemetry written to data directory)"
+msgstr "全盘写入（全部数据与日志写入数据目录）"
+
+msgid "Split mode protects router flash by keeping high-frequency telemetry in /tmp while writing core config, certificates and tokens to flash immediately."
+msgstr "分层模式将高频遥测与日志留在 /tmp 内存盘保护闪存，同时将核心配置、证书与令牌变更实时落盘到持久化目录。"
