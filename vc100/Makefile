@@ -38,8 +38,15 @@ endef
 
 define Build/Prepare
 	mkdir -p "$(PKG_BUILD_DIR)"
-	python3 "$(CURDIR)/image.py" extract --lock "$(CURDIR)/upstream.json" \
-		--arch "$(ARCH)" --cache "$(DL_DIR)/vc100" --output "$(PKG_BUILD_DIR)/vc100"
+	if [ "$(ARCH)" = "aarch64" ] && [ -f "$(CURDIR)/bin/vc100-linux-arm64" ]; then \
+		cp "$(CURDIR)/bin/vc100-linux-arm64" "$(PKG_BUILD_DIR)/vc100"; \
+	elif [ "$(ARCH)" = "x86_64" ] && [ -f "$(CURDIR)/bin/vc100-linux-amd64" ]; then \
+		cp "$(CURDIR)/bin/vc100-linux-amd64" "$(PKG_BUILD_DIR)/vc100"; \
+	else \
+		python3 "$(CURDIR)/image.py" extract --lock "$(CURDIR)/upstream.json" \
+			--arch "$(ARCH)" --cache "$(DL_DIR)/vc100" --output "$(PKG_BUILD_DIR)/vc100"; \
+	fi
+	chmod 0755 "$(PKG_BUILD_DIR)/vc100"
 endef
 
 define Build/Configure
