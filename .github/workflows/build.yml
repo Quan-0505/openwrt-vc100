@@ -161,6 +161,12 @@ jobs:
         env:
           SDKS: ${{ needs.prepare.outputs.sdks }}
         run: python3 scripts/releases.py prepare --sdks "$SDKS"
+      - name: Stage Linux binaries and clean extra metadata
+        run: |
+          rm -f release-dist/SHA256SUMS release-dist/upstream.json
+          for f in vc100/bin/vc100-linux-*; do
+            [ -f "$f" ] && cp "$f" release-dist/
+          done
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v3
         with:
